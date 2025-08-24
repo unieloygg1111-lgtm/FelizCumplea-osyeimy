@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎂 Feliz Cumpleaños 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      font-family: "Courier New", monospace;
+      color: #fff;
+      text-align: center;
+
+      /* 📌 Imagen de fondo */
+      background: url(fondo.jpg) no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    /* Capa oscura para que el texto sea legible */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5); /* puedes subir o bajar la opacidad */
+      z-index: -1;
+    }
+
+    .contenedor {
+      width: 90%;
+      max-width: 600px;
+      padding: 20px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+
+    .typewriter {
+      font-size: 1rem;
+      line-height: 1.6;
+      text-shadow: 0 0 5px rgba(255,255,255,0.6);
+      word-wrap: break-word;
+    }
+
+    .highlight { color: #ffe066; font-weight: bold; }
+    .love { color: #ff4d6d; font-weight: bold; }
+    .magic { color: #c77dff; font-style: italic; }
+
+    /* corazones flotando */
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      color: #ff4d6d;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+      z-index: -1;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <div class="typewriter" id="mensaje"></div>
+  </div>
+
+  <script>
+    const mensaje = [
+      "Gracias por dejarme decirte esto...\n\n",
+      { texto: "Feliz cumpleaños mi niña linda, ya tienes 24 aunque no quieras. 🎉\n\n", clase: "highlight" },
+      "Quiero que sepas que estoy muy orgulloso por la persona que eres.\n",
+      "Eres la niña más linda y maravillosa que conozco,\n",
+      "con una personalidad igual de maravillosa: divertida, dulce, enojona...\n",
+      { texto: "Todo eso te define como persona y es lo que me enamoró de ti. ❤\n\n", clase: "love" },
+      "También eres increíblemente perseverante,\n",
+      "y esa perseverancia es lo que te ha llevado hasta donde estás ahora.\n",
+      { texto: "Estoy muy seguro de que llegarás todavía más lejos,\nporque nada puede contigo. 🚀✨\n\n", clase: "magic" },
+      "Espero que la pases bien en tu día,\n",
+      "y te deseo lo mejor en tus días futuros.\n",
+      { texto: "Felicidades por todo, mi amor. 💕", clase: "love" }
+    ];
+
+    let contenedor = document.getElementById("mensaje");
+    let i = 0, j = 0;
+
+    function escribir() {
+      if (i < mensaje.length) {
+        let parte = mensaje[i];
+        if (typeof parte === "string") {
+          contenedor.innerHTML += parte[j] === "\n" ? "<br>" : parte[j];
+          j++;
+          if (j >= parte.length) { i++; j = 0; }
+        } else {
+          if (!parte.span) {
+            parte.span = document.createElement("span");
+            parte.span.className = parte.clase;
+            contenedor.appendChild(parte.span);
+          }
+          parte.span.innerHTML += parte.texto[j] === "\n" ? "<br>" : parte.texto[j];
+          j++;
+          if (j >= parte.texto.length) { i++; j = 0; }
+        }
+        setTimeout(escribir, 40);
+      }
+    }
+    escribir();
+
+    // corazones flotando
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.classList.add("heart");
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.fontSize = Math.random() * 25 + 15 + "px";
+      corazon.innerHTML = "💖";
+      document.body.appendChild(corazon);
+      setTimeout(() => { corazon.remove(); }, 6000);
+    }
+    setInterval(crearCorazon, 800);
+  </script>
+</body>
+</html>
